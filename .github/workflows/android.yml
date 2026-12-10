@@ -45,6 +45,10 @@ jobs:
             "platforms;android-36" \
             "build-tools;36.0.0" \
             "ndk;28.2.13676358"
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh
 
       - name: Build on-device packer
         run: |
