@@ -47,9 +47,10 @@ jobs:
             "ndk;28.2.13676358"
 
       - name: Build APK
+        working-directory: android/app
         run: |
-          chmod +x ./android/app/gradlew
-          ./android/app/gradlew --no-daemon \
+          chmod +x ./gradlew
+          ./gradlew --no-daemon \
             -PnxApp=peanuts \
             -PnxGames=010003402954C000 \
             -PnxPackEngine=fake \
