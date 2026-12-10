@@ -12,6 +12,7 @@ on:
   #     seconds:
   #       description: Seconds per harness
   #       default: '60'
+  workflow_dispatch:
 
 permissions:
   contents: read

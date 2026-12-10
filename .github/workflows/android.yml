@@ -48,7 +48,7 @@ jobs:
 
       - name: Build on-device packer
         run: |
-          android/ondevice/build.sh "$RUNNER_TEMP/nx-pack"
+          peanuts/scripts/ondevice-stage.sh "$RUNNER_TEMP/nx-pack"
 
       - name: Build APK
         working-directory: android/app
