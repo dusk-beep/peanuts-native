@@ -48,7 +48,7 @@ jobs:
 
       - name: Build APK
         run: |
-          chmod +x gradlew
+          chmod +x ./android/app/gradlew
           ./android/app/gradlew --no-daemon \
             -PnxApp=peanuts \
             -PnxGames=010003402954C000 \
