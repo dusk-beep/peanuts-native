@@ -1,0 +1,55 @@
+# PEANUTS: GRIME II (Switch, base v0). Unity 6000.3.13f1 IL2CPP, FMOD, SDK 21.4.4, NVN.
+# Android bring-up profile ported from nxnative's (dm/games/010003402954C000 there):
+# identity, builds, memory layout and shader split carry over as data. Two parts of the nxnative profile did not
+# carry and are not in this file: its patches.py first-run load-order fix (nxnative's STUBS patch table has no
+# equivalent here: dm/tools/nso_match.py PATCH_KINDS) and its 60 fps handling (nxnative detects Unity's
+# QualitySettings vSyncCount at rewrite time with dm/tools/unity_fps.py, a tool this tree does not have).
+# See this folder's README.md before testing on a device.
+# Format: see dm/games/README.md
+
+# ---- Identity ----
+title_id	010003402954C000
+program_id	010003402954C000
+
+# ---- App ----
+name	GRIME II
+ipa	GrimeIi.ipa
+app_category	public.app-category.games
+
+# ---- Versions ----
+build	v0	1.3.19000	main=84f418985659f64a9a056a212ca8d5ed	subsdk0=fc537f0b21c880e89d6f247d22a150ca	sdk=148394139d9d26ca8afd5c9ba5d30601
+package	v0
+shader_versions	v0
+
+# ---- Files ----
+# subsdk0 is NintendoSDK_movie.
+modules	main subsdk0 sdk
+romfs_marker	Data/StreamingAssets/aa/Switch/core_scenes_mainmenuscene.bundle
+zip_store	.assets:.bin:.bundle:.dat:.png:.resource:.ress:.metallib
+
+# ---- Memory ----
+# The NPDM declares 16 MiB of system resource. The game maps its own virtual
+# memory in the 4.375 GiB alias region and doesn't request a conventional heap;
+# a nxnative run reached 2.26 GiB into the alias region.
+mem_reserve	0x140000000
+mem_alias	0x118000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x1000000
+
+# ---- Shader split ----
+# The game sets near=0 before rendering (depth_mode only guides the offline
+# Metal prebuild; the Vulkan host follows the mode the game sets itself).
+depth_mode	zero
+shader_groups	/Data/=data
+shader_note	GRIME II shaders
+
+# ---- Frame rate ----
+# PEANUTS: kept from nxnative, but inert on this main until a lock lands: no
+# FRAME_STEP stubs, no engine limit the rewriter finds by name (Unity's
+# vSyncCount is not one of the named limits), so the host keeps the game's own
+# present interval (vSyncCount 2 after the startup movie → 30 fps) whatever
+# this row or DM_FPS_TARGET says (dm/games/README.md fps_target). 60 fps needs
+# fpslocker_plan rows at the set_vSyncCount sites, found from the dump:
+# README.md "Frame rate".
+fps_target	60
