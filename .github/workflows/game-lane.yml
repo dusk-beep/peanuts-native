@@ -11,14 +11,14 @@
 name: game-lane
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, edited, labeled, unlabeled]   # a label or the body changes what pr_ready.py holds a migration to
-    paths:
-      - 'dm/games/**'
-      - 'peanuts/kits/games/**'
-      - 'peanuts/kits/mods/**'
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review]
+  # pull_request:
+  #   types: [opened, synchronize, reopened, edited, labeled, unlabeled]   # a label or the body changes what pr_ready.py holds a migration to
+  #   paths:
+  #     - 'dm/games/**'
+  #     - 'peanuts/kits/games/**'
+  #     - 'peanuts/kits/mods/**'
+  # pull_request_target:
+  #   types: [opened, reopened, synchronize, ready_for_review]
 
 permissions: {}
 

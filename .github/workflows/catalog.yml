@@ -5,18 +5,18 @@
 name: catalog
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - peanuts/release-titles.txt
-      - peanuts/VERSION
-      - peanuts/games.tsv
-      - 'dm/games/*/game.tsv'
-      - 'dm/games/*/README.md'   # PEANUTS: the catalog's note field
-      - peanuts/scripts/games_catalog.py
-      - peanuts/scripts/issue_forms.py
-  schedule:
-    - cron: '23 3 * * *'   # companions are released in eden-duo-companions, which pushes nothing here
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - peanuts/release-titles.txt
+  #     - peanuts/VERSION
+  #     - peanuts/games.tsv
+  #     - 'dm/games/*/game.tsv'
+  #     - 'dm/games/*/README.md'   # PEANUTS: the catalog's note field
+  #     - peanuts/scripts/games_catalog.py
+  #     - peanuts/scripts/issue_forms.py
+  # schedule:
+  #   - cron: '23 3 * * *'   # companions are released in eden-duo-companions, which pushes nothing here
   workflow_dispatch:
 
 permissions:
